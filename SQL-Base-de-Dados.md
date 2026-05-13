@@ -106,3 +106,8 @@ ADD UNIQUE KEY uq_cliente_email (email);
 ALTER TABLE FUNCIONARIO
 ADD COLUMN password_hash VARCHAR(100) NOT NULL,
 ADD UNIQUE KEY uq_funcionario_email (email);
+
+CREATE TABLE CLIENTE_OFERTA_GUARDADA(idCliente int REFERENCES CLIENTE(idCliente),
+									idPacote int REFERENCES PACOTE(idPacote),
+									data_guardado DATETIME DEFAULT CURRENT_TIMESTAMP,
+									PRIMARY KEY(idCliente, idPacote));
