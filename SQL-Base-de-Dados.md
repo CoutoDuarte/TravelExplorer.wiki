@@ -111,3 +111,69 @@ CREATE TABLE CLIENTE_OFERTA_GUARDADA(idCliente int REFERENCES CLIENTE(idCliente)
 									idPacote int REFERENCES PACOTE(idPacote),
 									data_guardado DATETIME DEFAULT CURRENT_TIMESTAMP,
 									PRIMARY KEY(idCliente, idPacote));
+
+INSERT IGNORE INTO FUNCAO (idFuncao, nome, descricao) VALUES
+(1, 'Administrador', 'Acesso total à plataforma'),
+(2, 'Gestor', 'Gestão operacional da agência'),
+(3, 'Consultor de Viagens', 'Gestão de clientes, reservas e comunicação'),
+(4, 'Financeiro', 'Gestão financeira e pagamentos'),
+(5, 'Marketing', 'Gestão de campanhas, ofertas e comunicação');
+
+INSERT IGNORE INTO PERMISSAO (idPermissao, nome, descricao) VALUES
+(1, 'STAFF_DASHBOARD', 'Aceder ao dashboard interno'),
+(2, 'STAFF_RESERVATIONS', 'Gerir reservas'),
+(3, 'STAFF_CLIENTS', 'Gerir clientes'),
+(4, 'STAFF_OFFERS', 'Gerir pacotes e ofertas'),
+(5, 'STAFF_PROMOTIONS', 'Gerir promoções'),
+(6, 'STAFF_COMMUNICATION', 'Gerir comunicação com clientes'),
+(7, 'STAFF_ADMIN', 'Aceder à área de administração'),
+(8, 'STAFF_CREATE_USERS', 'Criar contas de funcionários'),
+(9, 'STAFF_MANAGE_ROLES', 'Gerir funções e permissões'),
+(10, 'STAFF_MANAGE_PAYMENTS', 'Gerir pagamentos');
+
+INSERT IGNORE INTO FUNCAO_PERMISSAO(idFuncao, idPermissao) VALUES
+(1, 1),
+(1, 2),
+(1, 3),
+(1, 4),
+(1, 5),
+(1, 6),
+(1, 7),
+(1, 8),
+(1, 9),
+(1, 10),
+(2, 1),
+(2, 2),
+(2, 3),
+(2, 4),
+(2, 5),
+(2, 6),
+(2, 10),
+(3, 1),
+(3, 2),
+(3, 3),
+(3, 6),
+(4, 1),
+(4, 2),
+(4, 3),
+(4, 10),
+(5, 1),
+(5, 4),
+(5, 5),
+(5, 6);
+
+INSERT INTO FUNCIONARIO(idFuncionario, nome, email, telefone, salario, password_hash)
+SELECT 1,
+		'Administrador',
+		'admin@travelexplorer.com',
+		900000000,
+		0,
+		'HASH_GERADO_COM_BCRYPT'
+WHERE NOT EXISTS (
+	SELECT 1
+	FROM FUNCIONARIO
+	WHERE email = 'admin@travelexplorer.com'
+);
+
+INSERT IGNORE INTO FUNCIONARIO_FUNCAO(idFuncionario, idFuncao) VALUES
+(1, 1);
