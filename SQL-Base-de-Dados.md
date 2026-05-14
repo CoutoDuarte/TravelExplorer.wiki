@@ -177,3 +177,22 @@ WHERE NOT EXISTS (
 
 INSERT IGNORE INTO FUNCIONARIO_FUNCAO(idFuncionario, idFuncao) VALUES
 (1, 1);
+
+
+CREATE TABLE PROMOCAO(idPromocao int PRIMARY KEY,
+					titulo varchar(50),
+					destino varchar(50),
+					periodo_inicio date,
+					periodo_fim date,
+					condicao varchar(100),
+					estado varchar(50),
+					idPacote int REFERENCES PACOTE(idPacote));
+
+CREATE TABLE COMUNICACAO(idComunicacao int PRIMARY KEY,
+						titulo varchar(50),
+						canal varchar(50),
+						segmento varchar(50),
+						data_comunicacao date,
+						estado varchar(50),
+						mensagem varchar(255),
+						idCliente int REFERENCES CLIENTE(idCliente));
