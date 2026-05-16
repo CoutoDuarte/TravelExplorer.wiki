@@ -196,3 +196,36 @@ CREATE TABLE COMUNICACAO(idComunicacao int PRIMARY KEY,
 						estado varchar(50),
 						mensagem varchar(255),
 						idCliente int REFERENCES CLIENTE(idCliente));
+
+ALTER TABLE RESERVA
+ADD COLUMN origem varchar(50) NULL,
+ADD COLUMN destino varchar(50) NULL,
+ADD COLUMN data_partida date NULL,
+ADD COLUMN data_regresso date NULL,
+ADD COLUMN adultos int DEFAULT 1,
+ADD COLUMN criancas int DEFAULT 0,
+ADD COLUMN titulo varchar(100) NULL;
+
+ALTER TABLE PAGAMENTO
+ADD COLUMN estado varchar(50) DEFAULT 'Pendente',
+ADD COLUMN referencia varchar(100) NULL;
+
+ALTER TABLE PACOTE
+MODIFY nome varchar(100),
+MODIFY descricao text;
+
+ALTER TABLE ALOJAMENTO
+MODIFY nome varchar(100),
+MODIFY morada varchar(255),
+MODIFY tipo_quarto varchar(100),
+MODIFY tipo_estadia varchar(100);
+
+CREATE TABLE DESTAQUE_PUBLICO(idDestaque int PRIMARY KEY AUTO_INCREMENT,
+							titulo varchar(100) NOT NULL,
+							subtitulo varchar(255),
+							tipo varchar(50),
+							destino varchar(100),
+							ativo int DEFAULT 1,
+							ordem int DEFAULT 0,
+							idPacote int REFERENCES PACOTE(idPacote),
+							created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
