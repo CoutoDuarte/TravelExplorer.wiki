@@ -229,3 +229,13 @@ CREATE TABLE DESTAQUE_PUBLICO(idDestaque int PRIMARY KEY AUTO_INCREMENT,
 							ordem int DEFAULT 0,
 							idPacote int REFERENCES PACOTE(idPacote),
 							created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+
+ALTER TABLE PACOTE
+ADD COLUMN tipo varchar(50) DEFAULT 'Pacote',
+ADD COLUMN imagem_url varchar(255) NULL;
+
+ALTER TABLE COMUNICACAO
+ADD COLUMN resposta text NULL,
+ADD COLUMN data_resposta datetime NULL,
+ADD COLUMN idFuncionarioResposta int NULL,
+ADD COLUMN idReserva int NULL;
