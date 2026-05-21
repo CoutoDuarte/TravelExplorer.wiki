@@ -100,12 +100,12 @@ ALTER TABLE RESERVA
 ADD idPacote int REFERENCES PACOTE(idPacote);
 
 ALTER TABLE CLIENTE
-ADD COLUMN password_hash VARCHAR(100) NOT NULL,
-ADD UNIQUE KEY uq_cliente_email (email);
+ADD password_hash VARCHAR(100) NOT NULL,
+ADD CONSTRAINT uq_cliente_email UNIQUE (email);
 
 ALTER TABLE FUNCIONARIO
-ADD COLUMN password_hash VARCHAR(100) NOT NULL,
-ADD UNIQUE KEY uq_funcionario_email (email);
+ADD password_hash VARCHAR(100) NOT NULL,
+ADD CONSTRAINT uq_funcionario_email UNIQUE (email);
 
 CREATE TABLE CLIENTE_OFERTA_GUARDADA(idCliente int REFERENCES CLIENTE(idCliente),
 									idPacote int REFERENCES PACOTE(idPacote),
@@ -178,7 +178,6 @@ WHERE NOT EXISTS (
 INSERT IGNORE INTO FUNCIONARIO_FUNCAO(idFuncionario, idFuncao) VALUES
 (1, 1);
 
-
 CREATE TABLE PROMOCAO(idPromocao int PRIMARY KEY,
 					titulo varchar(50),
 					destino varchar(50),
@@ -198,17 +197,17 @@ CREATE TABLE COMUNICACAO(idComunicacao int PRIMARY KEY,
 						idCliente int REFERENCES CLIENTE(idCliente));
 
 ALTER TABLE RESERVA
-ADD COLUMN origem varchar(50) NULL,
-ADD COLUMN destino varchar(50) NULL,
-ADD COLUMN data_partida date NULL,
-ADD COLUMN data_regresso date NULL,
-ADD COLUMN adultos int DEFAULT 1,
-ADD COLUMN criancas int DEFAULT 0,
-ADD COLUMN titulo varchar(100) NULL;
+ADD origem varchar(50) NULL,
+ADD destino varchar(50) NULL,
+ADD data_partida date NULL,
+ADD data_regresso date NULL,
+ADD adultos int DEFAULT 1,
+ADD criancas int DEFAULT 0,
+ADD titulo varchar(100) NULL;
 
 ALTER TABLE PAGAMENTO
-ADD COLUMN estado varchar(50) DEFAULT 'Pendente',
-ADD COLUMN referencia varchar(100) NULL;
+ADD estado varchar(50) DEFAULT 'Pendente',
+ADD referencia varchar(100) NULL;
 
 ALTER TABLE PACOTE
 MODIFY nome varchar(100),
@@ -231,11 +230,11 @@ CREATE TABLE DESTAQUE_PUBLICO(idDestaque int PRIMARY KEY AUTO_INCREMENT,
 							created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
 
 ALTER TABLE PACOTE
-ADD COLUMN tipo varchar(50) DEFAULT 'Pacote',
-ADD COLUMN imagem_url varchar(255) NULL;
+ADD tipo varchar(50) DEFAULT 'Pacote',
+ADD imagem_url varchar(255) NULL;
 
 ALTER TABLE COMUNICACAO
-ADD COLUMN resposta text NULL,
-ADD COLUMN data_resposta datetime NULL,
-ADD COLUMN idFuncionarioResposta int NULL,
-ADD COLUMN idReserva int NULL;
+ADD resposta text NULL,
+ADD data_resposta datetime NULL,
+ADD idFuncionarioResposta int NULL,
+ADD idReserva int NULL;
