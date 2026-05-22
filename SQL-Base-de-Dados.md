@@ -100,83 +100,23 @@ ALTER TABLE RESERVA
 ADD idPacote int REFERENCES PACOTE(idPacote);
 
 ALTER TABLE CLIENTE
-ADD password_hash VARCHAR(100) NOT NULL,
+ADD password_hash VARCHAR(100) NOT NULL
+CONSTRAINT DF_CLIENTE_password_hash DEFAULT '';
+
+ALTER TABLE CLIENTE
 ADD CONSTRAINT uq_cliente_email UNIQUE (email);
 
 ALTER TABLE FUNCIONARIO
-ADD password_hash VARCHAR(100) NOT NULL,
+ADD password_hash VARCHAR(100) NOT NULL
+CONSTRAINT DF_FUNCIONARIO_password_hash DEFAULT '';
+
+ALTER TABLE FUNCIONARIO
 ADD CONSTRAINT uq_funcionario_email UNIQUE (email);
 
 CREATE TABLE CLIENTE_OFERTA_GUARDADA(idCliente int REFERENCES CLIENTE(idCliente),
 									idPacote int REFERENCES PACOTE(idPacote),
 									data_guardado DATETIME DEFAULT CURRENT_TIMESTAMP,
 									PRIMARY KEY(idCliente, idPacote));
-
-INSERT IGNORE INTO FUNCAO (idFuncao, nome, descricao) VALUES
-(1, 'Administrador', 'Acesso total à plataforma'),
-(2, 'Gestor', 'Gestão operacional da agência'),
-(3, 'Consultor de Viagens', 'Gestão de clientes, reservas e comunicação'),
-(4, 'Financeiro', 'Gestão financeira e pagamentos'),
-(5, 'Marketing', 'Gestão de campanhas, ofertas e comunicação');
-
-INSERT IGNORE INTO PERMISSAO (idPermissao, nome, descricao) VALUES
-(1, 'STAFF_DASHBOARD', 'Aceder ao dashboard interno'),
-(2, 'STAFF_RESERVATIONS', 'Gerir reservas'),
-(3, 'STAFF_CLIENTS', 'Gerir clientes'),
-(4, 'STAFF_OFFERS', 'Gerir pacotes e ofertas'),
-(5, 'STAFF_PROMOTIONS', 'Gerir promoções'),
-(6, 'STAFF_COMMUNICATION', 'Gerir comunicação com clientes'),
-(7, 'STAFF_ADMIN', 'Aceder à área de administração'),
-(8, 'STAFF_CREATE_USERS', 'Criar contas de funcionários'),
-(9, 'STAFF_MANAGE_ROLES', 'Gerir funções e permissões'),
-(10, 'STAFF_MANAGE_PAYMENTS', 'Gerir pagamentos');
-
-INSERT IGNORE INTO FUNCAO_PERMISSAO(idFuncao, idPermissao) VALUES
-(1, 1),
-(1, 2),
-(1, 3),
-(1, 4),
-(1, 5),
-(1, 6),
-(1, 7),
-(1, 8),
-(1, 9),
-(1, 10),
-(2, 1),
-(2, 2),
-(2, 3),
-(2, 4),
-(2, 5),
-(2, 6),
-(2, 10),
-(3, 1),
-(3, 2),
-(3, 3),
-(3, 6),
-(4, 1),
-(4, 2),
-(4, 3),
-(4, 10),
-(5, 1),
-(5, 4),
-(5, 5),
-(5, 6);
-
-INSERT INTO FUNCIONARIO(idFuncionario, nome, email, telefone, salario, password_hash)
-SELECT 1,
-		'Administrador',
-		'admin@travelexplorer.com',
-		900000000,
-		0,
-		'HASH_GERADO_COM_BCRYPT'
-WHERE NOT EXISTS (
-	SELECT 1
-	FROM FUNCIONARIO
-	WHERE email = 'admin@travelexplorer.com'
-);
-
-INSERT IGNORE INTO FUNCIONARIO_FUNCAO(idFuncionario, idFuncao) VALUES
-(1, 1);
 
 CREATE TABLE PROMOCAO(idPromocao int PRIMARY KEY,
 					titulo varchar(50),
@@ -198,28 +138,36 @@ CREATE TABLE COMUNICACAO(idComunicacao int PRIMARY KEY,
 
 ALTER TABLE RESERVA
 ADD origem varchar(50) NULL,
-ADD destino varchar(50) NULL,
-ADD data_partida date NULL,
-ADD data_regresso date NULL,
-ADD adultos int DEFAULT 1,
-ADD criancas int DEFAULT 0,
-ADD titulo varchar(100) NULL;
+	destino varchar(50) NULL,
+	data_partida date NULL,
+	data_regresso date NULL,
+	adultos int DEFAULT 1,
+	criancas int DEFAULT 0,
+	titulo varchar(100) NULL;
 
 ALTER TABLE PAGAMENTO
 ADD estado varchar(50) DEFAULT 'Pendente',
-ADD referencia varchar(100) NULL;
+	referencia varchar(100) NULL;
 
 ALTER TABLE PACOTE
-MODIFY nome varchar(100),
-MODIFY descricao text;
+ALTER COLUMN nome varchar(100);
+
+ALTER TABLE PACOTE
+ALTER COLUMN descricao varchar(max);
 
 ALTER TABLE ALOJAMENTO
-MODIFY nome varchar(100),
-MODIFY morada varchar(255),
-MODIFY tipo_quarto varchar(100),
-MODIFY tipo_estadia varchar(100);
+ALTER COLUMN nome varchar(100);
 
-CREATE TABLE DESTAQUE_PUBLICO(idDestaque int PRIMARY KEY AUTO_INCREMENT,
+ALTER TABLE ALOJAMENTO
+ALTER COLUMN morada varchar(255);
+
+ALTER TABLE ALOJAMENTO
+ALTER COLUMN tipo_quarto varchar(100);
+
+ALTER TABLE ALOJAMENTO
+ALTER COLUMN tipo_estadia varchar(100);
+
+CREATE TABLE DESTAQUE_PUBLICO(idDestaque int IDENTITY(1,1) PRIMARY KEY,
 							titulo varchar(100) NOT NULL,
 							subtitulo varchar(255),
 							tipo varchar(50),
@@ -231,10 +179,10 @@ CREATE TABLE DESTAQUE_PUBLICO(idDestaque int PRIMARY KEY AUTO_INCREMENT,
 
 ALTER TABLE PACOTE
 ADD tipo varchar(50) DEFAULT 'Pacote',
-ADD imagem_url varchar(255) NULL;
+	imagem_url varchar(255) NULL;
 
 ALTER TABLE COMUNICACAO
-ADD resposta text NULL,
-ADD data_resposta datetime NULL,
-ADD idFuncionarioResposta int NULL,
-ADD idReserva int NULL;
+ADD resposta varchar(max) NULL,
+	data_resposta datetime NULL,
+	idFuncionarioResposta int NULL,
+	idReserva int NULL;
